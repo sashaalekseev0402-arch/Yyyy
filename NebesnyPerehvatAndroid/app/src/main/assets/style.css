@@ -279,6 +279,23 @@ canvas {
   flex-wrap: wrap;
 }
 
+.resource-pack {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#resource-status {
+  max-width: 150px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+#btn-download-resources:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
 .map-picker {
   display: flex;
   flex-direction: column;

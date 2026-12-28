@@ -14,12 +14,62 @@ const save = Object.assign({}, defaultSave, JSON.parse(localStorage.getItem(STOR
 const persist = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
 
 const toastEl = document.getElementById('toast');
+const resourceStatusEl = document.getElementById('resource-status');
+const resourceDownloadButton = document.getElementById('btn-download-resources');
+const resourceBridge = window.ResourceBridge;
+let fullResourcesAvailable = resourceBridge ? resourceBridge.isInstalled() : true;
 let toastTimer = null;
 function toast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+
+function formatResourceSize(bytes) {
+  return `${(bytes / (1024 * 1024)).toFixed(0)} МБ`;
+}
+
+function showResourcesInstalled() {
+  fullResourcesAvailable = true;
+  resourceDownloadButton.textContent = 'Ресурсы загружены ✓';
+  resourceDownloadButton.disabled = true;
+  resourceStatusEl.textContent = 'Сохранены на устройстве · доступны офлайн';
+  activeMapId = null;
+  applyBattleMap(save.mapId);
+  if (mode === 'battle' && battleState) startEngineAudio(battleState.plane);
+}
+
+window.onResourceDownloadProgress = (downloaded, total) => {
+  resourceStatusEl.textContent = `${formatResourceSize(downloaded)} / ${formatResourceSize(total)}`;
+};
+window.onResourceDownloadComplete = () => {
+  showResourcesInstalled();
+  toast('Карты и звуки сохранены для игры офлайн');
+};
+window.onResourceDownloadFailed = () => {
+  resourceDownloadButton.disabled = false;
+  resourceDownloadButton.textContent = 'Повторить загрузку · 91 МБ';
+  resourceStatusEl.textContent = 'Загрузка прервана · проверьте интернет';
+};
+
+if (!resourceBridge) {
+  resourceDownloadButton.style.display = 'none';
+  resourceStatusEl.style.display = 'none';
+} else if (fullResourcesAvailable) {
+  resourceDownloadButton.textContent = 'Ресурсы загружены ✓';
+  resourceDownloadButton.disabled = true;
+  resourceStatusEl.textContent = 'Сохранены на устройстве · доступны офлайн';
+} else {
+  resourceDownloadButton.addEventListener('click', () => {
+    if (!resourceBridge) {
+      resourceStatusEl.textContent = 'Для загрузки откройте игру на Android';
+      return;
+    }
+    resourceDownloadButton.disabled = true;
+    resourceStatusEl.textContent = 'Подключение к серверу…';
+    resourceBridge.downloadResources();
+  });
 }
 
 const TIERS = [
@@ -319,6 +369,8 @@ function applyBattleMap(mapId) {
   if (scene.background && scene.background.isTexture) scene.background.dispose();
   scene.background = new THREE.Color(map.sky);
   scene.fog.color.set(map.fog);
+
+  if (!fullResourcesAvailable) return;
 
   textureLoader.load(map.terrain, texture => {
     if (requestVersion !== mapRequestVersion) {
@@ -870,6 +922,7 @@ function getEngineSoundFile(plane) {
 }
 
 function playGameSound(name) {
+  if (!fullResourcesAvailable) return;
   const sounds = gameAudio[name];
   if (!sounds) return;
   const a = Array.isArray(sounds) ? sounds[Math.floor(Math.random() * sounds.length)] : sounds;
@@ -879,6 +932,7 @@ function playGameSound(name) {
 }
 
 function startEngineAudio(plane) {
+  if (!fullResourcesAvailable) return;
   const source = getEngineSoundFile(plane);
   if (!gameAudio.engine || !gameAudio.engine.src.endsWith(source)) {
     if (gameAudio.engine) {
