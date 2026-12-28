@@ -1,18 +1,15 @@
-Небесный перехват 3D — проект Android WebView
+Небесный перехват 3D — автономная Android-игра
 
-В проект включены три исходных файла из nebesa.zip:
-- index.html
-- style.css
-- game.js
+Игра работает офлайн: Three.js, интерфейс, карты и звуки входят в приложение.
+В ангаре доступны 12 полей боя. В бою управляйте самолётом виртуальным
+джойстиком, включайте форсаж и используйте пушку и ракеты.
 
-Сборка APK:
-1. Установите Android Studio (с Android SDK 35).
-2. Откройте папку NebesnyPerehvatAndroid.
-3. Дождитесь Gradle Sync.
-4. Выберите Build > Build Bundle(s) / APK(s) > Build APK(s).
-5. APK появится в app/build/outputs/apk/debug/app-debug.apk.
+Сборка в Android Studio:
+1. Откройте папку NebesnyPerehvatAndroid.
+2. Дождитесь Gradle Sync, затем выберите Build > Build APK(s).
+3. APK появится в app/build/outputs/apk/debug/app-debug.apk.
 
-Важно:
-- Для загрузки Three.js игра использует CDN jsDelivr, поэтому при первом запуске нужен интернет.
-- JavaScript проверен Node.js на синтаксические ошибки.
-- APK в этой среде не собран: здесь нет Android SDK, Gradle и инструментов упаковки APK.
+В репозитории настроен workflow .github/workflows/build-apk.yml. После
+загрузки проекта на GitHub запустите Build Android APK в Actions и скачайте
+artifact NebesnyPerehvat-debug. Подробности о включённых ресурсах — в
+RESOURCES_RU.txt.
