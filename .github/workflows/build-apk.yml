@@ -20,17 +20,19 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build APK
-        run: gradle -p NebesnyPerehvatAndroid assembleDebug
+      - name: Build and verify APK
+        run: |
+          gradle -p NebesnyPerehvatAndroid assembleDebug
+          APK=NebesnyPerehvatAndroid/app/build/outputs/apk/debug/app-debug.apk
+          stat -c 'APK size: %s bytes' "$APK"
+          if unzip -l "$APK" | grep -Eq 'assets/resources/(maps|audio)/'; then
+            echo 'Downloadable maps/audio were unexpectedly packaged in the APK'
+            exit 1
+          fi
+          test "$(stat -c '%s' "$APK")" -lt 20000000
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: NebesnyPerehvat-debug
           path: NebesnyPerehvatAndroid/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-      - name: Verify APK size and excluded assets
-        run: |
-          APK=NebesnyPerehvatAndroid/app/build/outputs/apk/debug/app-debug.apk
-          stat -c 'APK size: %s bytes' "$APK"
-          unzip -l "$APK" | grep -E 'assets/resources/(maps|audio)/' | head -5 || true
-          test "$(stat -c '%s' "$APK")" -lt 20000000

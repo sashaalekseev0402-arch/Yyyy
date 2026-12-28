@@ -13,4 +13,5 @@ APK меньше 20 МБ. Для загрузки 12 карт высокого �
 В репозитории настроен workflow .github/workflows/build-apk.yml. После
 загрузки проекта на GitHub запустите Build Android APK в Actions и скачайте
 artifact NebesnyPerehvat-debug. Подробности о включённых ресурсах — в
-RESOURCES_RU.txt. Карты и звуки загружаются из публичного репозитория GitHub.
+RESOURCES_RU.txt. Карты и звуки загружаются из каталога resource-pack/
+публичного репозитория GitHub.

@@ -17,6 +17,8 @@ const toastEl = document.getElementById('toast');
 const resourceStatusEl = document.getElementById('resource-status');
 const resourceDownloadButton = document.getElementById('btn-download-resources');
 const resourceBridge = window.ResourceBridge;
+const RESOURCE_CDN_BASE = 'https://raw.githubusercontent.com/sashaalekseev0402-arch/Yyyy/main/NebesnyPerehvatAndroid/resource-pack/';
+const resourceUrl = path => resourceBridge ? path : `${RESOURCE_CDN_BASE}${path}`;
 let fullResourcesAvailable = resourceBridge ? resourceBridge.isInstalled() : true;
 let toastTimer = null;
 function toast(msg) {
@@ -95,8 +97,8 @@ const MAPS = [
   { id: 'islands', name: 'Островная цепь', fog: '#71a2a3', sky: '#64a9c8' }
 ].map(map => ({
   ...map,
-  terrain: `resources/maps/${map.id}_terrain.jpg`,
-  panorama: `resources/maps/${map.id}_sky.jpg`
+  terrain: resourceUrl(`resources/maps/${map.id}_terrain.jpg`),
+  panorama: resourceUrl(`resources/maps/${map.id}_sky.jpg`)
 }));
 
 const PLANES = [
@@ -894,7 +896,7 @@ const ENGINE_SOUND_FILES = {
   turbofan: ['engine_turbofan_a.wav', 'engine_turbofan_b.wav']
 };
 const makeAudio = (path, volume = 1, loop = false) => {
-  const audio = new Audio(path);
+  const audio = new Audio(resourceUrl(path));
   audio.preload = 'none';
   audio.volume = volume;
   audio.loop = loop;

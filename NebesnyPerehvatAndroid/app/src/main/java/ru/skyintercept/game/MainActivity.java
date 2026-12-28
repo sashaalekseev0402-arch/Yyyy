@@ -32,7 +32,7 @@ public class MainActivity extends Activity {
     private static final String ASSET_PREFIX = "/assets/";
     private static final String RESOURCE_BASE_URL =
         "https://raw.githubusercontent.com/sashaalekseev0402-arch/Yyyy/main/" +
-        "NebesnyPerehvatAndroid/app/src/main/assets/resources/";
+        "NebesnyPerehvatAndroid/resource-pack/";
     private static final String[] MAP_IDS = {
         "alpine", "arctic", "desert", "ocean", "forest", "canyon",
         "coast", "volcanic", "steppe", "night", "glacier", "islands"

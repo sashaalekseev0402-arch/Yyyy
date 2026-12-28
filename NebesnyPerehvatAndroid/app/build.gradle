@@ -13,11 +13,4 @@ android {
         versionName '1.1'
     }
 
-    sourceSets {
-        main {
-            assets {
-                exclude 'resources/maps/**', 'resources/audio/**'
-            }
-        }
-    }
 }
