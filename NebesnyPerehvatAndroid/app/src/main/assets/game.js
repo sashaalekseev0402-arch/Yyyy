@@ -17,7 +17,7 @@ const toastEl = document.getElementById('toast');
 const resourceStatusEl = document.getElementById('resource-status');
 const resourceDownloadButton = document.getElementById('btn-download-resources');
 const resourceBridge = window.ResourceBridge;
-const RESOURCE_CDN_BASE = 'https://raw.githubusercontent.com/sashaalekseev0402-arch/Yyyy/main/NebesnyPerehvatAndroid/resource-pack/';
+const RESOURCE_CDN_BASE = 'https://raw.githubusercontent.com/sashaalekseev0402-arch/Yyyy/77a9e19c52f75e8dbc127c05d72ded0cd687e92a/NebesnyPerehvatAndroid/resource-pack/';
 const resourceUrl = path => resourceBridge ? path : `${RESOURCE_CDN_BASE}${path}`;
 let fullResourcesAvailable = resourceBridge ? resourceBridge.isInstalled() : true;
 let toastTimer = null;
